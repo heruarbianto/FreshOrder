@@ -107,6 +107,7 @@ export async function POST(req: NextRequest) {
         email,
         purpose,
         expiresInMinutes,
+        ...(process.env.NODE_ENV !== "production" ? { devOtp: otp } : {}),
       },
     });
 
